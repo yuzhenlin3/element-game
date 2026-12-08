@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#33245f">
+  <title>元素碰碰樂｜彩虹元素工坊</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <canvas id="magicCanvas" aria-hidden="true"></canvas>
+  <main class="shell">
+    <header class="hero">
+      <div class="eyebrow">✦ ELEMENT ERA · MAGIC ISLAND ✦</div>
+      <h1>元素碰碰樂</h1>
+      <p>歡迎來到彩虹元素工坊！集滿三張相同元素，成為元素大師。</p>
+      <div class="element-line"><span>🔥 火</span><span>💧 水</span><span>🌀 風</span><span>🌱 土</span><span>💣 炸彈</span></div>
+    </header>
+
+    <section id="setup" class="panel setup-panel">
+      <div class="section-kicker">THE ELEMENT TOURNAMENT</div>
+      <h2>🌈 準備好開始魔法競賽了嗎？</h2>
+      <p class="muted">選擇參賽人數與魔法師名稱。支援 3～4 人同機輪流遊玩。</p>
+      <div class="setup-row">
+        <label class="field">參賽人數
+          <select id="playerCount"><option value="3">3 位玩家</option><option value="4">4 位玩家</option></select>
+        </label>
+        <div id="nameFields" class="name-fields"></div>
+      </div>
+      <button id="startBtn" class="btn primary">✨ 開始元素大賽</button>
+      <div class="rules-grid">
+        <div class="rule"><b>🃏 起始手牌</b><span>每人 3 張，起手炸彈放回洗牌重抽</span></div>
+        <div class="rule"><b>🔄 一般回合</b><span>抽 1 張、棄 1 張，維持 3 張</span></div>
+        <div class="rule"><b>💥 炸彈事件</b><span>其他玩家搶拍桌，最快者隨機獲得炸彈人的一張牌</span></div>
+        <div class="rule"><b>🏆 勝利條件</b><span>任何時點集齊 3 張相同元素即可獲勝</span></div>
+      </div>
+      <details class="rule-details"><summary>查看完整玩法</summary>
+        <ol>
+          <li>牌組共 40 張：火、水、風、土各 9 張，碰碰炸彈 4 張。</li>
+          <li>抽到炸彈時，炸彈放回牌堆洗牌；其他玩家競速拍桌，最快者從炸彈人手中隨機取得一張元素牌。</li>
+          <li>接收者先棄一張回到 3 張；炸彈人再抽一張補回 3 張，補牌遇到炸彈則洗回重抽。</li>
+          <li>接收者接著進行一次正常抽牌、棄牌；完成後由炸彈人的下一位玩家開始新回合。</li>
+          <li>抽牌、棄牌及炸彈補牌後都會檢查勝利條件。</li>
+        </ol>
+      </details>
+    </section>
+
+    <section id="game" class="hidden">
+      <div class="game-top panel">
+        <div class="stats"><span id="round">回合 0</span><span id="deckCount">牌堆 0 張</span><span id="discardCount">棄牌堆 0 張</span></div>
+        <div id="status" class="status" role="status" aria-live="polite">正在準備遊戲…</div>
+        <div id="eventArea"></div>
+      </div>
+      <div class="board-layout">
+        <section class="panel players-panel"><div class="panel-heading"><div><div class="section-kicker">WIZARDS</div><h2>參賽魔法師</h2></div><span class="hint-pill">點選可棄置的手牌</span></div>
+          <div id="players" class="players"></div>
+        </section>
+        <aside class="side-column">
+          <section class="panel piles-panel"><div class="section-kicker">MAGIC TABLE</div><h2>中央魔法牌區</h2>
+            <div class="piles">
+              <div class="pile deck-pile"><span class="pile-icon">🂠</span><b>元素牌堆</b><small id="deckInfo">—</small></div>
+              <div class="pile discard-pile"><span class="pile-icon">🗃️</span><b>棄牌區</b><small id="discardInfo">目前沒有棄牌</small></div>
+            </div>
+          </section>
+          <section class="panel actions-panel"><div class="section-kicker">YOUR MOVE</div><h2>操作區</h2><div id="actions" class="actions"></div></section>
+          <section class="panel log-panel"><div class="panel-heading"><h2>📜 魔法紀錄</h2></div><div id="logs" class="logs"></div></section>
+        </aside>
+      </div>
+      <div class="center bottom-actions"><button id="restartBtn" class="btn ghost">↻ 重新開始</button><button id="menuBtn" class="btn soft">⌂ 返回主選單</button></div>
+    </section>
+    <footer>彩虹元素工坊 · ELEMENT BOOM · V1.0 PLAYABLE EDITION</footer>
+  </main>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
