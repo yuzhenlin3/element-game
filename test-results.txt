@@ -1,0 +1,26 @@
+元素碰碰樂 V1.0 測試結果
+測試日期：2026-12-08
+
+1. Python 遊戲規則單元測試
+指令：python -m unittest discover -s tests -v
+結果：13 項測試通過；1 個 API 測試模組因 Flask 尚未安裝而跳過。
+通過項目包含：40 張牌組設定、3～4 人限制、起手 3 張且不含炸彈、起手三連勝利、一般抽棄流程、抽牌勝利、棄牌後勝利、炸彈轉移與接收者流程、拍桌者限制、棄牌索引錯誤、空牌堆結束、全炸彈重抽終止、回收棄牌堆。
+
+2. 隨機流程模擬
+結果：以 200 個不同亂數種子進行 3 人與 4 人隨機操作模擬，全部正常結束，未發現未知階段、炸彈留在玩家手牌或無限循環。
+
+3. JavaScript 語法檢查
+指令：node --check static/app.js
+結果：通過，未回報語法錯誤。
+
+4. Python 語法檢查
+指令：python -m py_compile app.py game/engine.py tests/test_engine.py tests/test_api.py
+結果：通過，未回報語法錯誤。
+
+5. HTML 基本解析
+結果：templates/index.html 可由 Python HTMLParser 正常解析。
+
+6. Flask API / 瀏覽器 / Render 實機測試
+結果：未執行。此執行環境沒有 Flask，嘗試安裝 requirements.txt 時因環境無法連接套件索引而失敗。因此 API 測試模組自動跳過，未宣稱 API 或瀏覽器操作已通過。需在安裝依賴的 Windows 電腦或部署環境完成最後驗證。
+
+注意：Three.js 使用 CDN 動態載入，尚未在實際 Chrome 瀏覽器驗證 WebGL 顯示；若 CDN 無法連線，程式會退回 CSS 背景，遊戲邏輯仍由 Flask API 執行。
